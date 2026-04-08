@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --color-zinc-900: #18181b;
+  --color-zinc-950: #09090b;
+
+  --color-orange-500: #f97316;
+  --color-orange-600: #ea580c;
+
+  --color-gray-800: #27272a;
+  --color-gray-900: #18181b;
+
+  --font-sans: 'Outfit', sans-serif;
+  --font-outfit: 'Outfit', sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: 'Outfit', sans-serif;
+    color: #e4e4e7;
+    /* zinc-200 */
+    background-color: #09090b;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .subtle-border {
+    @apply border border-white/5;
+  }
+}
