@@ -9,6 +9,7 @@ interface Content {
     title: string;
     link: string;
     type: string;
+    description?: string;
 }
 
 export function SharedLibrary() {
@@ -69,7 +70,7 @@ export function SharedLibrary() {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                     {contents.map((c) => (
-                        <Card key={c._id} title={c.title} link={c.link} type={c.type} />
+                        <Card key={c._id} title={c.title} link={c.link} type={c.type} description={c.description} />
                     ))}
                 </div>
             </div>

@@ -13,6 +13,12 @@ interface Content {
   title: string;
   link: string;
   type: string;
+  description?: string;
+  metadata?: {
+    driveFileId?: string;
+    driveFileType?: string;
+    thumbnail?: string;
+  };
 }
 
 export function Dashboard() {
@@ -88,7 +94,15 @@ export function Dashboard() {
         {/* Content Grid */}
         <div className="grid grid-cols-1 xl:grid-cols-3 2xl:grid-cols-4 gap-6">
           {contents.map(c => (
-            <Card key={c._id} title={c.title} link={c.link} type={c.type} onDelete={() => deleteContent(c._id)} />
+            <Card
+            key={c._id}
+            title={c.title}
+            link={c.link}
+            type={c.type}
+            description={c.description}
+            metadata={c.metadata}
+            onDelete={() => deleteContent(c._id)}
+          />
           ))}
         </div>
       </div>

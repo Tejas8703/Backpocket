@@ -5,6 +5,7 @@ import { ContentModel, LinkModel, UserModel } from "./db.js";
 import { JWT_PASSWORD } from "./config.js";
 import { userMiddleware } from "./middleware.js";
 import { random } from "./utils.js";
+import { processLink } from "./link/processLink.js";
 import cors, { CorsOptions } from "cors";
 
 
@@ -93,20 +94,66 @@ app.post("/api/v1/signin", async (req, res) => {
 
 })
 
-app.post("/api/v1/content", userMiddleware, async (req, res) => {
-    const { title, link, type } = req.body
+app.post("/api/v1/content/preview", userMiddleware, async (req, res) => {
+    const { link } = req.body;
 
-    await ContentModel.create({
-        title,
-        link,
-        type,
-        userId: req.userId,
-        tags: []
-    })
-    res.json({
-        message: "content added"
-    })
-})
+    if (!link?.trim()) {
+        res.status(400).json({ message: "Link is required" });
+        return;
+    }
+
+    try {
+        const preview = await processLink(link);
+        res.json(preview);
+    } catch (e) {
+        if (e instanceof Error && e.message === "Invalid URL") {
+            res.status(400).json({ message: "Invalid URL" });
+            return;
+        }
+
+        console.error(e);
+        res.status(500).json({ message: "Failed to preview link" });
+    }
+});
+
+app.post("/api/v1/content", userMiddleware, async (req, res) => {
+    const { link, title, description } = req.body;
+
+    if (!link?.trim()) {
+        res.status(400).json({ message: "Link is required" });
+        return;
+    }
+
+    try {
+        const enriched = await processLink(link);
+
+        const content = await ContentModel.create({
+            title: title?.trim() || enriched.title,
+            description: description?.trim() || enriched.description,
+            link: enriched.link,
+            linkNormalized: enriched.linkNormalized,
+            type: enriched.type,
+            source: enriched.source,
+            fetchStatus: enriched.fetchStatus,
+            metadata: enriched.metadata,
+            userId: req.userId,
+            tags: [],
+        });
+
+        res.json({
+            message: "content added",
+            content,
+        });
+    } catch (e) {
+        if (e instanceof Error && e.message === "Invalid URL") {
+            res.status(400).json({ message: "Invalid URL" });
+            return;
+        }
+
+        console.error(e);
+        res.status(500).json({ message: "Failed to add content" });
+    }
+});
 
 app.get("/api/v1/content", userMiddleware, async (req, res) => {
     const userId = req.userId

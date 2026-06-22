@@ -1,24 +1,79 @@
-import { useRef } from "react";
+import { useRef, useEffect } from "react";
 import { CrossIcon } from "../icons/CrossIcon";
 import { Input } from "./Input";
 import axios from "axios";
 import { BACKEND_URL } from "../config";
 import toast from "react-hot-toast";
 
+
 export function ContentModal({ open, onClose }: { open: boolean, onClose: () => void }) {
+    const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const titleRef = useRef<HTMLInputElement>(null);
     const descRef = useRef<HTMLInputElement>(null);
     const linkRef = useRef<HTMLInputElement>(null);
 
+
+    useEffect(() => {
+        return () => {
+            if (debounceRef.current) {
+                clearTimeout(debounceRef.current);
+            }
+        };
+    }, []);
+
+
+    function handleLinkChange(e: React.ChangeEvent<HTMLInputElement>) {
+        const link = e.target.value;
+    
+        if (debounceRef.current) {
+            clearTimeout(debounceRef.current);
+        }
+    
+        debounceRef.current = setTimeout(() => {
+            previewLink(link);
+        }, 500);
+    }
+
+
+    async function previewLink(link: string) {
+        if (!link.trim()) return;
+    
+        try {
+            const res = await axios.post(`${BACKEND_URL}/api/v1/content/preview`, {
+                link,
+            }, {
+                headers: {
+                    "Authorization": localStorage.getItem("token")
+                }
+            });
+    
+            if (titleRef.current) {
+                titleRef.current.value = res.data.title;
+            }
+            if (descRef.current && res.data.description && !descRef.current.value) {
+                descRef.current.value = res.data.description;
+            }
+        } catch (e) {
+            console.error(e);
+            // silent fail for now — user can still type title manually
+        }
+    }
+
     async function addcontent() {
         const title = titleRef.current?.value;
+        const description = descRef.current?.value;
         const link = linkRef.current?.value;
-
+    
+        if (!link?.trim()) {
+            toast.error("Please enter a URL");
+            return;
+        }
+    
         try {
             await axios.post(`${BACKEND_URL}/api/v1/content`, {
-                title,
                 link,
-                type: "link"
+                title: title?.trim() || undefined,
+                description: description?.trim() || undefined,
             }, {
                 headers: {
                     "Authorization": localStorage.getItem("token")
@@ -52,7 +107,8 @@ export function ContentModal({ open, onClose }: { open: boolean, onClose: () => 
                         </div>
                         <div>
                             <p className="text-zinc-400 text-sm ml-1 mb-1.5 font-medium">URL Link</p>
-                            <Input ref={linkRef} placeholder="https://..." />
+                            <Input ref={linkRef} placeholder="https://..." onChange={handleLinkChange}
+                            />
                         </div>
                     </div>
 

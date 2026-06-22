@@ -1,0 +1,65 @@
+﻿On branch master
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+	new file:   backpocket-fe/.env
+	new file:   backpocket-fe/.env.example
+	new file:   backpocket-fe/.gitignore
+	new file:   backpocket-fe/README.md
+	new file:   backpocket-fe/eslint.config.js
+	new file:   backpocket-fe/index.html
+	new file:   backpocket-fe/package-lock.json
+	new file:   backpocket-fe/package.json
+	new file:   backpocket-fe/public/vite.svg
+	new file:   backpocket-fe/src/App.css
+	new file:   backpocket-fe/src/App.tsx
+	new file:   backpocket-fe/src/assets/hero_bg.png
+	new file:   backpocket-fe/src/assets/react.svg
+	new file:   backpocket-fe/src/components/Button.tsx
+	new file:   backpocket-fe/src/components/Card.tsx
+	new file:   backpocket-fe/src/components/ContentModal.tsx
+	new file:   backpocket-fe/src/components/Input.tsx
+	new file:   backpocket-fe/src/components/Sidebar.tsx
+	new file:   backpocket-fe/src/components/SidebarItem.tsx
+	new file:   backpocket-fe/src/config.ts
+	new file:   backpocket-fe/src/icons/Brain.tsx
+	new file:   backpocket-fe/src/icons/CrossIcon.tsx
+	new file:   backpocket-fe/src/icons/Plusicon.tsx
+	new file:   backpocket-fe/src/icons/ShareIcon.tsx
+	new file:   backpocket-fe/src/icons/TrashIcon.tsx
+	new file:   backpocket-fe/src/icons/YoutubeIcon.tsx
+	new file:   backpocket-fe/src/icons/twitterIcon.tsx
+	new file:   backpocket-fe/src/index.css
+	new file:   backpocket-fe/src/main.tsx
+	new file:   backpocket-fe/src/pages/SharedLibrary.tsx
+	new file:   backpocket-fe/src/pages/dashboard.tsx
+	new file:   backpocket-fe/src/pages/home.tsx
+	new file:   backpocket-fe/src/pages/signin.tsx
+	new file:   backpocket-fe/src/pages/signup.tsx
+	new file:   backpocket-fe/src/vite-env.d.ts
+	new file:   backpocket-fe/tsc_errors.txt
+	new file:   backpocket-fe/tsconfig.app.json
+	new file:   backpocket-fe/tsconfig.json
+	new file:   backpocket-fe/tsconfig.node.json
+	new file:   backpocket-fe/vite.config.ts
+	new file:   backpocket/.env.example
+	new file:   backpocket/.gitignore
+	new file:   backpocket/package-lock.json
+	new file:   backpocket/package.json
+	new file:   backpocket/src/config.ts
+	new file:   backpocket/src/db.ts
+	new file:   backpocket/src/declare.d.ts
+	new file:   backpocket/src/index.ts
+	new file:   backpocket/src/middleware.ts
+	new file:   backpocket/src/utils.ts
+	new file:   backpocket/tsconfig.json
+	new file:   backpocket/tsconfig.tsbuildinfo
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.git_branch.txt
+	.git_remote.txt
+	.git_status.txt
+

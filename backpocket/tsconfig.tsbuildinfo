@@ -1,1 +1,1 @@
-{"root":["./src/config.ts","./src/db.ts","./src/declare.d.ts","./src/index.ts","./src/middleware.ts","./src/utils.ts"],"version":"5.8.3"}
+{"root":["./src/config.ts","./src/db.ts","./src/declare.d.ts","./src/index.ts","./src/middleware.ts","./src/utils.ts","./src/link/classify.ts","./src/link/normalize.ts","./src/link/processlink.ts","./src/link/types.ts","./src/link/fetchers/generic.ts","./src/link/fetchers/googledrive.ts","./src/link/fetchers/index.ts","./src/link/fetchers/linkedin.ts","./src/link/fetchers/twitter.ts","./src/link/fetchers/youtube.ts"],"version":"5.8.3"}

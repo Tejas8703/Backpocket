@@ -13,6 +13,11 @@ interface CardProps {
     description?: string;
     link?: string;
     type?: string;
+    metadata?: {
+        driveFileId?: string;
+        driveFileType?: string;
+        thumbnail?: string;
+    };
     onDelete?: () => void;
 }
 
@@ -38,12 +43,29 @@ function getTwitterStatusId(url: string) {
     }
 }
 
+function getGoogleEmbedUrl(fileId: string, fileType?: string): string {
+    switch (fileType) {
+        case "spreadsheet":
+            return `https://docs.google.com/spreadsheets/d/${fileId}/preview`;
+        case "document":
+            return `https://docs.google.com/document/d/${fileId}/preview`;
+        case "presentation":
+            return `https://docs.google.com/presentation/d/${fileId}/embed`;
+        default:
+            return `https://drive.google.com/file/d/${fileId}/preview`;
+    }
+}
+
 export function Card(props: CardProps) {
     const videoId = props.link ? getYouTubeId(props.link) : null;
     const twitterStatusId = props.link ? getTwitterStatusId(props.link) : null;
 
     const isYouTube = videoId !== null;
     const isTwitter = twitterStatusId !== null;
+
+    const isGoogleDrive = props.type === "google_drive";
+    const driveFileId = props.metadata?.driveFileId;
+    const driveFileType = props.metadata?.driveFileType;
 
     return (
         <div className="bg-zinc-900 p-5 rounded-2xl border border-zinc-800 hover:border-zinc-700 hover:bg-zinc-800/80 transition duration-200 hover:-translate-y-1 shadow-md hover:shadow-xl w-full">
@@ -96,6 +118,15 @@ export function Card(props: CardProps) {
                     <div className="mt-2 w-full">
                         <TwitterTweetEmbed tweetId={twitterStatusId} />
                     </div>
+                )}{isGoogleDrive && driveFileId && (
+                    <iframe
+                        width="100%"
+                        height="400"
+                        src={getGoogleEmbedUrl(driveFileId, driveFileType)}
+                        frameBorder="0"
+                        allowFullScreen
+                        title={props.title}
+                    />
                 )}
             </div>
         </div>

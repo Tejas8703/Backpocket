@@ -1,0 +1,2 @@
+﻿origin	git@github.com:Tejas8703/Backpocket.git (fetch)
+origin	git@github.com:Tejas8703/Backpocket.git (push)

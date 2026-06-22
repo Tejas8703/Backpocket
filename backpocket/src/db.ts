@@ -13,10 +13,34 @@ const UserSchema = new Schema({
 
 const ContentSchema = new Schema({
     title: String,
+    description: String,
     link: String,
+    linkNormalized: String,
     tags: [{ type: mongoose.Types.ObjectId, ref: 'Tag' }],
     type: String,
+    source: String,
+    fetchStatus: {
+        type: String,
+        enum: ["success", "partial", "failed"],
+        default: "failed",
+    },
     userId: { type: mongoose.Types.ObjectId, ref: 'User', required: true },
+    createdAt: { type: Date, default: Date.now },
+    metadata: {
+        thumbnail: String,
+        siteName: String,
+        author: String,
+        favicon: String,
+        embedHtml: String,
+        jobTitle: String,
+        company: String,
+        location: String,
+        driveFileType: {
+            type: String,
+            enum: ["video", "document", "spreadsheet", "presentation", "folder", "file"]
+        },
+        driveFileId: String,
+    }
 })
 
 const LinkSchema = new Schema({
